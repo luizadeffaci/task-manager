@@ -8,12 +8,12 @@ class Task {
   }
 
   // Mark as Completed
-  markedAsComplete () {
+  markAsComplete () {
     this.completed = true;
   }
 
   // Mark as Pending
-  markedAsPending () {
+  markAsPending () {
     this.completed = false;
   }
 
