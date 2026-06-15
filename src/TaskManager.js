@@ -19,12 +19,8 @@ class TaskManager {
     return this.tasks;
   }
 
-  getCompletedTasks () {
-    return this.tasks.filter(task => task.completed === true);
-  }
-
-  getPendingTasks () {
-    return this.tasks.filter(task => task.completed === false);
+  filterByStatus (status) {
+    return this.tasks.filter(task => task.status === status);
   }
 }
 
