@@ -8,6 +8,7 @@ describe ("TaskManager class", () => {
   })
 })
 
+
 describe ("addTask", () => {
   test("should add new tasks with the correct data", () => {
     const manager = new TaskManager ();
@@ -18,6 +19,7 @@ describe ("addTask", () => {
     expect(manager.tasks[0].description).toBe("Description");
   })
 })
+
 
 describe ("removeTask", () => {
   test("should remove the task from the array", () => {
@@ -46,24 +48,25 @@ describe("getAllTasks", () => {
   })
 })
 
-// criar teste para getCompletedTasks;
-describe("getCompletedTasks", () => {
-  test("should return all the completed tasks from the array", () => {
+
+describe("filterByStatus", () => {
+  test("should return only tasks matching the given status", () => {
     const manager = new TaskManager();
     
     const task1 = manager.addTask("Read emails", "open my inbox and read all my emails");
     const task2 = manager.addTask("New page", "Create a new page for a new product");
     const task3 = manager.addTask("Team Meeting", "Create a Teams Meeting request");
 
-    task3.markAsComplete();
-    const completedTasks = manager.getCompletedTasks();
+    task3.markAsComplete ();
+
+    const completedTasks = manager.filterByStatus("completed");
+    const pendingTasks = manager.filterByStatus("pending");
+    const inProgressTask = manager.filterByStatus("in-progress");
 
     expect(completedTasks.length).toBe(1);
     expect(completedTasks[0].title).toBe("Team Meeting");
-
+    expect(pendingTasks.length).toBe(2);
   })
 })
 
-// criar teste para getPendingTasks;
 
-// testar com jest de novo e ver se vai funcionar 
