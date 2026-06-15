@@ -3,18 +3,23 @@ class Task {
     this.id = Date.now();
     this.title = title;
     this.description = description;
-    this.completed = false;
+    this.status = "pending";
     this.createdAt = new Date();
   }
 
   // Mark as Completed
   markAsComplete () {
-    this.completed = true;
+    this.status = "completed";
+  }
+
+  // Mark as In Progress
+  markAsInProgress () {
+    this.status = "in-progress";
   }
 
   // Mark as Pending
   markAsPending () {
-    this.completed = false;
+    this.status = "pending";
   }
 
   // Update Title and/or Description

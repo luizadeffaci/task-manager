@@ -1,4 +1,4 @@
-const Task = require("../src/JS/Task");
+const Task = require("../src/Task");
 
 describe ("Task class", () => {
   test ("should create a task with the correct default properties", () => {
@@ -6,12 +6,13 @@ describe ("Task class", () => {
 
     expect (task.title).toBe("Read my emails");
     expect (task.description).toBe("Read and reply to new emails");
-    expect (task.completed).toBe(false);
+    expect (task.status).toBe("pending");
     expect (typeof task.id).toBe("number");
     expect (task.createdAt).toBeInstanceOf(Date);
 
   });
 });
+
 
 describe ("markAsComplete", () => {
   test ("should mark the task as completed", () => {
@@ -19,10 +20,22 @@ describe ("markAsComplete", () => {
       "Work on open requests from the DigitalApp");
     task.markAsComplete();
 
-    expect(task.completed).toBe(true);
+    expect(task.status).toBe("completed");
 
   })
 })
+
+
+describe ("markAsInProgress", () => {
+  test("should mark the task as in progress", () => {
+    const task = new Task("Teams meeting", 
+      "Create a Teams meeting request");
+    task.markAsInProgress();
+
+    expect(task.status).toBe("in-progress");
+  })
+})
+
 
 describe ("markAsPending", () => {
   test ("should mark the task as pending", () => {
@@ -31,9 +44,10 @@ describe ("markAsPending", () => {
     task.markAsComplete();
     task.markAsPending();
 
-    expect(task.completed).toBe(false);
+    expect(task.status).toBe("pending");
   })
 }) 
+
 
 describe ("update", () => {
   test ("should update the title and descriptions with the new ones", () => {
